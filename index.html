@@ -158,7 +158,8 @@ main, footer.status { position: relative; z-index: 1; }
 }
 
 /* ---- animazioni GSAP: elementi nascosti finché GSAP non li mostra ---- */
-.anim .hero h1, .anim .hero .lead, .anim .hero .sub, .anim .hero-actions, .anim .work { visibility: hidden; }
+.anim .hero h1, .anim .hero .lead, .anim .hero .sub, .anim .hero-actions, .anim .work, .anim header.top .logo svg { visibility: hidden; }
+.anim .watermark { opacity: .065; }
 </style>
 <script>
   /* attiva le animazioni solo se il visitatore non ha chiesto meno movimento */
@@ -408,14 +409,35 @@ main, footer.status { position: relative; z-index: 1; }
 </script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
+<script src="js/DrawSVGPlugin.min.js"></script>
+<script src="js/ScrambleTextPlugin.min.js"></script>
 <script>
 'use strict';
 /* animazioni con GSAP: ingresso del titolo, schede che salgono, numeri che contano */
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('anim')) return;
-  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); return; }  /* se GSAP manca, tutto resta visibile */
-  gsap.registerPlugin(ScrollTrigger);
+  if (!window.gsap || !window.ScrollTrigger || !window.DrawSVGPlugin || !window.ScrambleTextPlugin) { root.classList.remove('anim'); return; }  /* se manca qualcosa, tutto resta visibile */
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, ScrambleTextPlugin);
+
+  // 0. logo nella banda: la legatura n+g si disegna da sola, poi "pop" della scintilla
+  const logo = document.querySelector('header.top .logo svg');
+  const tratti = logo.querySelectorAll('path, circle[fill="none"]');
+  const scintilla = logo.querySelector('circle:not([fill="none"])');
+  gsap.set(logo, { visibility: 'visible' });
+  gsap.timeline({ delay: 0.15 })
+    .fromTo(tratti, { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut', stagger: 0.25 })
+    .fromTo(scintilla, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(4)' }, '-=0.15');
+
+  // filigrana: il logo gigante si traccia seguendo lo scorrimento della pagina
+  const wm = document.querySelector('#watermark svg');
+  if (wm) {
+    const wmTratti = wm.querySelectorAll('path, circle[fill="none"]');
+    const wmScintilla = wm.querySelector('circle:not([fill="none"])');
+    gsap.timeline({ scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.8 } })
+      .fromTo(wmTratti, { drawSVG: '0% 6%' }, { drawSVG: '0% 100%', ease: 'none', stagger: 0.35, duration: 1 })
+      .fromTo(wmScintilla, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, ease: 'back.out(3)', duration: 0.25 });
+  }
 
   // 1. apertura: nome, frase, testo e pulsante entrano uno dopo l'altro
   gsap.fromTo(['.hero h1', '.hero .lead', '.hero .sub', '.hero-actions'],
@@ -432,6 +454,17 @@ main, footer.status { position: relative; z-index: 1; }
     onEnterBack: mostraSchede,  /* anche se si arriva alla pagina già scorsa più in basso */
   });
   addEventListener('load', () => ScrollTrigger.refresh());
+
+  // email nei contatti: compare come caratteri casuali e si "decifra"
+  const mail = document.querySelector('.contact-big a');
+  if (mail) {
+    const testo = mail.textContent;
+    gsap.to(mail, {
+      scrollTrigger: { trigger: mail, start: 'top 90%', once: true },
+      duration: 1.8, ease: 'none',
+      scrambleText: { text: testo, chars: 'abcdefghijklmnopqrstuvwxyz0123456789#$%&@', revealDelay: 0.35, speed: 0.5 },
+    });
+  }
 
   // 3. numeri dell'esperienza: contano da zero la prima volta che si vedono
   document.querySelectorAll('[data-count]').forEach(el => {
