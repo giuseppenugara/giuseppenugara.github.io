@@ -7,7 +7,15 @@
 <title>Giuseppe Nugara · Informatica concreta per piccole imprese</title>
 <meta name="description" content="Siti web, sicurezza informatica, backup e gestionali su misura per piccole imprese e professionisti della zona di Torino. Oltre vent'anni di esperienza IT.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%2300243D'/%3E%3Cg transform='translate(60.05 40.00) scale(0.6795)'%3E%3Cpath d='M41 171 V88 A59 59 0 0 1 159 88 V171 A59 59 0 0 1 66.2 219.3' fill='none' stroke='%23F8F5F0' stroke-width='23'/%3E%3Ccircle cx='122' cy='124' r='37' fill='none' stroke='%23F8F5F0' stroke-width='23'/%3E%3Ccircle cx='48.9' cy='200.5' r='12' fill='%23F0A050'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ---- caratteri ospitati sul sito (licenza SIL OFL): nessuna richiesta a servizi esterni ---- */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 /* ---- variante Blu di Prussia con accento avorio: colori ---- */
 :root {
   --bg: #edf1f4; --panel: #f5f7f9; --panel-2: #fbfcfd; --line: #d3dce3; --line-strong: #9badbb;
@@ -16,8 +24,9 @@
   --brand: #003153; --brand-text: #ffffff; --brand-line: #d8c49c; --title: #003153;
   --hi: #86663a; --hi-bg: #f3ecdd;
   --spark: #F0A050;
-  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -159,6 +168,11 @@ main, footer.status { position: relative; z-index: 1; }
 
 /* ---- animazioni GSAP: elementi nascosti finché GSAP non li mostra ---- */
 .anim .hero h1, .anim .hero .lead, .anim .hero .sub, .anim .hero-actions, .anim .work { visibility: hidden; }
+
+/* Space Grotesk dove si vede la personalità: nome, frase, titoli, numeri, email */
+.top-title, .hero h1, .hero .lead, .sec-title, .work h3, .step h3, .kpi .v, .contact-big { font-family: var(--display); }
+.hero h1 { letter-spacing: -.035em; }
+.sec-title, .contact-big { letter-spacing: -.025em; }
 </style>
 <script>
   /* attiva le animazioni solo se il visitatore non ha chiesto meno movimento */
